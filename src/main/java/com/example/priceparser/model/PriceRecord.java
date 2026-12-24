@@ -15,7 +15,12 @@ import java.time.Instant;
 
 /** Результат одного успешного обхода страницы. Записи накапливаются и образуют историю цены. */
 @Entity
-@Table(name = "price_record", indexes = @Index(name = "idx_price_record_url", columnList = "url"))
+@Table(name = "price_record", indexes = {
+        @Index(name = "idx_price_record_url", columnList = "url"),
+        @Index(name = "idx_price_record_url_id", columnList = "url,id"),
+        @Index(name = "idx_price_record_price_id", columnList = "price,id"),
+        @Index(name = "idx_price_record_parsed_id", columnList = "parsed_at,id")
+})
 public class PriceRecord {
 
     public static final int MAX_TITLE_LENGTH = 500;

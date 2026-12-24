@@ -3,7 +3,8 @@ package com.example.priceparser.service;
 import com.example.priceparser.config.ParserProperties;
 import com.example.priceparser.dto.ParseResult;
 import com.example.priceparser.model.ParseStatus;
-import com.example.priceparser.model.TrackedUrl;
+import com.example.priceparser.context.tracking.UrlCatalog;
+import com.example.priceparser.context.parsing.ParsingOperations;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,8 +23,8 @@ public class ParsingScheduler {
 
     private static final Logger log = LoggerFactory.getLogger(ParsingScheduler.class);
 
-    private final TrackedUrlService trackedUrls;
-    private final ParsingService parsingService;
+    private final UrlCatalog trackedUrls;
+    private final ParsingOperations parsingService;
     private final ParserProperties properties;
     private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(task -> {
         Thread thread = new Thread(task, "parser-scheduler");
@@ -31,7 +32,7 @@ public class ParsingScheduler {
         return thread;
     });
 
-    public ParsingScheduler(TrackedUrlService trackedUrls, ParsingService parsingService, ParserProperties properties) {
+    public ParsingScheduler(UrlCatalog trackedUrls, ParsingOperations parsingService, ParserProperties properties) {
         this.trackedUrls = trackedUrls;
         this.parsingService = parsingService;
         this.properties = properties;
@@ -49,7 +50,15 @@ public class ParsingScheduler {
 
     @PreDestroy
     public void stop() {
-        scheduler.shutdownNow();
+        scheduler.shutdown();
+        try {
+            if (!scheduler.awaitTermination(10, TimeUnit.SECONDS)) {
+                scheduler.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            scheduler.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
     }
 
     /** Исключение, вышедшее из задачи, навсегда отменило бы все следующие запуски, поэтому оно перехватывается. */
@@ -63,7 +72,7 @@ public class ParsingScheduler {
 
     private void parseTrackedUrls() {
         parsingService.recordScheduledRun();
-        List<String> urls = trackedUrls.findAll().stream().map(TrackedUrl::getUrl).toList();
+        List<String> urls = trackedUrls.urlsForParsing();
         if (urls.isEmpty()) {
             return;
         }

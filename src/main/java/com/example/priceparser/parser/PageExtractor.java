@@ -22,10 +22,10 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 /**
  * Достаёт данные о товаре из HTML. Для каждого поля источники перебираются от самых надёжных к менее надёжным:
@@ -35,6 +35,7 @@ import java.util.Optional;
 public class PageExtractor {
 
     private static final ObjectMapper JSON = JsonMapper.builder().build();
+    private static final Pattern WHITESPACE = Pattern.compile("\\s+");
     private static final String PRICE_SELECTORS =
             ".product_main .price_color, .price_color, .product-price, .price, [class*=price]:not([class*=old])";
     private static final List<DateTimeFormatter> EXTRA_DATE_FORMATS = List.of(
@@ -44,14 +45,15 @@ public class PageExtractor {
 
     public ExtractedProduct extract(FetchedPage page) {
         Document doc = parseHtml(page);
-        JsonNode product = findJsonLdProduct(doc);
+        StructuredData structured = readStructuredData(doc);
+        JsonNode product = structured.product();
 
-        String title = firstNonBlank(
-                text(product, "name"),
-                meta(doc, "meta[property=og:title]"),
-                textOf(doc.selectFirst("[itemprop=name]")),
-                textOf(doc.selectFirst("h1")),
-                doc.title());
+        // Не выполняем CSS-поиск, если поле уже найдено в более надёжном источнике.
+        String title = normalized(text(product, "name"));
+        if (title == null) title = normalized(meta(doc, "meta[property=og:title]"));
+        if (title == null) title = normalized(textOf(doc.selectFirst("[itemprop=name]")));
+        if (title == null) title = normalized(textOf(doc.selectFirst("h1")));
+        if (title == null) title = normalized(doc.title());
         if (title == null) {
             throw new PageParseException("Не найден заголовок товара");
         }
@@ -59,15 +61,15 @@ public class PageExtractor {
         ParsedPrice price = extractPrice(doc, product)
                 .orElseThrow(() -> new PageParseException("Не найдена цена товара"));
 
-        String description = firstNonBlank(
-                text(product, "description"),
-                meta(doc, "meta[property=og:description]"),
-                meta(doc, "meta[name=description]"),
-                textOf(doc.selectFirst("[itemprop=description]")),
-                textOf(doc.selectFirst("#product_description + p")),
-                textOf(doc.selectFirst("article p, main p, p")));
+        String description = normalized(text(product, "description"));
+        if (description == null) description = normalized(meta(doc, "meta[property=og:description]"));
+        if (description == null) description = normalized(meta(doc, "meta[name=description]"));
+        if (description == null) description = normalized(textOf(doc.selectFirst("[itemprop=description]")));
+        if (description == null) description = normalized(textOf(doc.selectFirst("#product_description + p")));
+        if (description == null) description = normalized(textOf(doc.selectFirst("article p, main p, p")));
 
-        Instant published = extractPublishedAt(doc);
+        Instant published = structured.publishedAt();
+        if (published == null) published = extractPublishedAt(doc);
         PublishedAtSource source = published != null ? PublishedAtSource.PAGE : null;
         if (published == null && page.lastModified() != null) {
             published = page.lastModified();
@@ -91,23 +93,22 @@ public class PageExtractor {
             return fromJsonLd;
         }
 
-        String metaCurrency = firstNonBlank(
-                meta(doc, "meta[property=product:price:currency]"),
-                meta(doc, "meta[property=og:price:currency]"),
-                meta(doc, "[itemprop=priceCurrency]"));
-
-        List<String> candidates = new ArrayList<>();
-        candidates.add(meta(doc, "meta[property=product:price:amount]"));
-        candidates.add(meta(doc, "meta[property=og:price:amount]"));
-        candidates.add(meta(doc, "[itemprop=price]"));
-        candidates.add(textOf(doc.selectFirst("[itemprop=price]")));
-        doc.select(PRICE_SELECTORS).forEach(element -> candidates.add(textOf(element)));
-
-        return candidates.stream()
-                .map(PriceTextParser::parse)
-                .flatMap(Optional::stream)
-                .findFirst()
-                .map(price -> new ParsedPrice(price.amount(), firstNonBlank(metaCurrency, price.currency())));
+        Optional<ParsedPrice> candidate = PriceTextParser.parse(meta(doc, "meta[property=product:price:amount]"));
+        if (candidate.isEmpty()) candidate = PriceTextParser.parse(meta(doc, "meta[property=og:price:amount]"));
+        if (candidate.isEmpty()) candidate = PriceTextParser.parse(meta(doc, "[itemprop=price]"));
+        if (candidate.isEmpty()) candidate = PriceTextParser.parse(textOf(doc.selectFirst("[itemprop=price]")));
+        if (candidate.isEmpty()) {
+            for (Element element : doc.select(PRICE_SELECTORS)) {
+                candidate = PriceTextParser.parse(textOf(element));
+                if (candidate.isPresent()) break;
+            }
+        }
+        if (candidate.isEmpty()) return candidate;
+        String currency = normalized(meta(doc, "meta[property=product:price:currency]"));
+        if (currency == null) currency = normalized(meta(doc, "meta[property=og:price:currency]"));
+        if (currency == null) currency = normalized(meta(doc, "[itemprop=priceCurrency]"));
+        ParsedPrice price = candidate.get();
+        return Optional.of(new ParsedPrice(price.amount(), firstNonBlank(currency, price.currency())));
     }
 
     private Optional<ParsedPrice> priceFromJsonLd(JsonNode product) {
@@ -121,18 +122,27 @@ public class PageExtractor {
                 price.amount(), firstNonBlank(text(offer, "priceCurrency"), price.currency())));
     }
 
-    private JsonNode findJsonLdProduct(Document doc) {
+    private record StructuredData(JsonNode product, Instant publishedAt) {}
+
+    /** Один проход по JSON-LD: ранее каждый скрипт разбирался повторно для даты публикации. */
+    private StructuredData readStructuredData(Document doc) {
+        JsonNode product = null;
+        Instant published = null;
         for (Element script : doc.select("script[type=application/ld+json]")) {
             try {
-                JsonNode product = findProductNode(JSON.readTree(script.data()));
-                if (product != null) {
-                    return product;
+                JsonNode root = JSON.readTree(script.data());
+                if (root == null) continue;
+                if (product == null) product = findProductNode(root);
+                if (published == null) {
+                    JsonNode date = root.findValue("datePublished");
+                    if (date != null && date.isString()) published = parseDate(date.asString()).orElse(null);
                 }
+                if (product != null && published != null) break;
             } catch (JacksonException ignored) {
-                // Битый JSON-LD встречается часто: переходим к следующим источникам
+                // Битый JSON-LD: переходим к следующему скрипту.
             }
         }
-        return null;
+        return new StructuredData(product, published);
     }
 
     private JsonNode findProductNode(JsonNode node) {
@@ -164,34 +174,20 @@ public class PageExtractor {
     }
 
     private Instant extractPublishedAt(Document doc) {
-        List<String> candidates = new ArrayList<>();
-        for (Element script : doc.select("script[type=application/ld+json]")) {
-            try {
-                JsonNode date = JSON.readTree(script.data()).findValue("datePublished");
-                if (date != null && date.isString()) {
-                    candidates.add(date.asString());
-                }
-            } catch (JacksonException ignored) {
-                // См. findJsonLdProduct
+        Optional<Instant> date = parseDate(meta(doc, "meta[property=article:published_time]"));
+        if (date.isEmpty()) date = parseDate(meta(doc, "meta[property=product:published_time]"));
+        if (date.isEmpty()) date = parseDate(meta(doc, "meta[name=date]"));
+        if (date.isEmpty()) {
+            Element itemprop = doc.selectFirst("[itemprop=datePublished]");
+            if (itemprop != null) {
+                date = parseDate(firstNonBlank(itemprop.attr("content"), itemprop.attr("datetime"), itemprop.text()));
             }
         }
-        candidates.add(meta(doc, "meta[property=article:published_time]"));
-        candidates.add(meta(doc, "meta[property=product:published_time]"));
-        candidates.add(meta(doc, "meta[name=date]"));
-        Element itemprop = doc.selectFirst("[itemprop=datePublished]");
-        if (itemprop != null) {
-            candidates.add(firstNonBlank(itemprop.attr("content"), itemprop.attr("datetime"), itemprop.text()));
+        if (date.isEmpty()) {
+            Element time = doc.selectFirst("time[datetime]");
+            if (time != null) date = parseDate(time.attr("datetime"));
         }
-        Element time = doc.selectFirst("time[datetime]");
-        if (time != null) {
-            candidates.add(time.attr("datetime"));
-        }
-
-        return candidates.stream()
-                .map(PageExtractor::parseDate)
-                .flatMap(Optional::stream)
-                .findFirst()
-                .orElse(null);
+        return date.orElse(null);
     }
 
     static Optional<Instant> parseDate(String value) {
@@ -245,11 +241,14 @@ public class PageExtractor {
         return element == null ? null : element.text();
     }
 
+    private static String normalized(String value) {
+        return value == null || value.isBlank() ? null : WHITESPACE.matcher(value.strip()).replaceAll(" ");
+    }
+
     private static String firstNonBlank(String... values) {
         for (String value : values) {
-            if (value != null && !value.isBlank()) {
-                return value.strip().replaceAll("\\s+", " ");
-            }
+            String result = normalized(value);
+            if (result != null) return result;
         }
         return null;
     }

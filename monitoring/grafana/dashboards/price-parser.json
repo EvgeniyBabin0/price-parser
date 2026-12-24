@@ -1,0 +1,350 @@
+{
+  "uid": "price-parser-performance",
+  "title": "Price Parser — производительность",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "timezone": "browser",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Результаты парсинга с момента запуска",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "price_parser_parses_total{job=\"price-parser\"}",
+          "legendFormat": "{{outcome}}",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Успешные INSERT в H2",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "price_parser_db_records_total{job=\"price-parser\"}",
+          "legendFormat": "Записи",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Среднее время парсинга (1 мин)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (outcome) (rate(price_parser_duration_seconds_sum{job=\"price-parser\"}[1m])) / sum by (outcome) (rate(price_parser_duration_seconds_count{job=\"price-parser\"}[1m]))",
+          "legendFormat": "{{outcome}}",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "P95 времени парсинга (1 мин)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 6,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le,outcome) (rate(price_parser_duration_seconds_bucket{job=\"price-parser\"}[1m])))",
+          "legendFormat": "{{outcome}}",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Этапы: среднее время (1 мин)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (stage) (rate(price_parser_stage_seconds_sum{job=\"price-parser\"}[1m])) / sum by (stage) (rate(price_parser_stage_seconds_count{job=\"price-parser\"}[1m]))",
+          "legendFormat": "{{stage}}",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Пул потоков",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "price_parser_executor_active{job=\"price-parser\"}",
+          "legendFormat": "Активные",
+          "editorMode": "code",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "price_parser_executor_queue{job=\"price-parser\"}",
+          "legendFormat": "Очередь",
+          "editorMode": "code",
+          "range": true
+        },
+        {
+          "refId": "C",
+          "expr": "price_parser_executor_pool{job=\"price-parser\"}",
+          "legendFormat": "Размер пула",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Heap JVM",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(jvm_memory_used_bytes{job=\"price-parser\",area=\"heap\"})",
+          "legendFormat": "Используется",
+          "editorMode": "code",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "sum(jvm_memory_committed_bytes{job=\"price-parser\",area=\"heap\"})",
+          "legendFormat": "Выделено",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "GC: число пауз за минуту",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(jvm_gc_pause_seconds_count{job=\"price-parser\"}[1m]))",
+          "legendFormat": "GC",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "CPU процесса",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "process_cpu_usage{job=\"price-parser\"}",
+          "legendFormat": "CPU",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "HTTP P95 (1 мин)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "parser-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 30,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by(le,uri,method) (rate(http_server_requests_seconds_bucket{job=\"price-parser\",uri=~\"/answer|/api/parse\"}[1m])))",
+          "legendFormat": "{{method}} {{uri}}",
+          "editorMode": "code",
+          "range": true
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "java",
+    "performance",
+    "parser"
+  ]
+}

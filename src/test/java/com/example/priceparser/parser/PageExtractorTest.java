@@ -38,6 +38,23 @@ class PageExtractorTest {
     }
 
     @Test
+    void readsProductAndDateFromSeparateJsonLdScripts() {
+        String html = """
+                <html><head>
+                <script type="application/ld+json">{ "datePublished":"invalid" }</script>
+                <script type="application/ld+json">{"@type":"Product","name":"First",
+                    "offers":{"price":123,"priceCurrency":"USD"}}</script>
+                <script type="application/ld+json">{"@type":"Product","name":"Second",
+                    "datePublished":"2026-02-11T00:00:00Z"}</script>
+                <meta property="og:title" content="Fallback">
+                </head></html>""";
+        ExtractedProduct product = extractor.extract(page(html, null));
+        assertThat(product.title()).isEqualTo("First");
+        assertThat(product.price()).isEqualByComparingTo("123");
+        assertThat(product.publishedAt()).isEqualTo(Instant.parse("2026-02-11T00:00:00Z"));
+    }
+
+    @Test
     void readsOpenGraphAndSurvivesBrokenJsonLd() {
         String html = """
                 <html><head><script type="application/ld+json">{ broken</script>

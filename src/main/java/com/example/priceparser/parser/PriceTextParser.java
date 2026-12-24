@@ -14,6 +14,7 @@ public final class PriceTextParser {
     /** Текст длиннее этого предела считается описанием, а не ценой. */
     private static final int MAX_PRICE_TEXT_LENGTH = 60;
     private static final Pattern NUMBER = Pattern.compile("\\d[\\d\\s\\u00A0\\u202F.,']*\\d|\\d");
+    private static final Pattern GROUP_SPACES = Pattern.compile("[\\s\\u00A0\\u202F']");
     private static final Pattern ISO_CODE = Pattern.compile("\\b[A-Z]{3}\\b");
     private static final Set<String> KNOWN_CODES = Set.of("RUB", "USD", "EUR", "GBP", "JPY", "CNY", "KZT", "BYN");
 
@@ -42,7 +43,7 @@ public final class PriceTextParser {
     }
 
     private static String normalize(String raw) {
-        String number = raw.replaceAll("[\\s\\u00A0\\u202F']", "");
+        String number = GROUP_SPACES.matcher(raw).replaceAll("");
         int lastDot = number.lastIndexOf('.');
         int lastComma = number.lastIndexOf(',');
 

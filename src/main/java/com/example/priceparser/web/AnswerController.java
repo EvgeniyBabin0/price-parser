@@ -2,7 +2,7 @@ package com.example.priceparser.web;
 
 import com.example.priceparser.dto.AnswerPage;
 import com.example.priceparser.dto.AnswerQuery;
-import com.example.priceparser.service.AnswerService;
+import com.example.priceparser.context.history.PriceHistory;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -13,9 +13,9 @@ import java.math.BigDecimal;
 @Controller
 public class AnswerController {
 
-    private final AnswerService answerService;
+    private final PriceHistory answerService;
 
-    public AnswerController(AnswerService answerService) {
+    public AnswerController(PriceHistory answerService) {
         this.answerService = answerService;
     }
 

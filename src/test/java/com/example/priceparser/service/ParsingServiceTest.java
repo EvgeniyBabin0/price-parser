@@ -6,6 +6,8 @@ import com.example.priceparser.config.ParserProperties;
 import com.example.priceparser.dto.AnswerItem;
 import com.example.priceparser.dto.ParseResult;
 import com.example.priceparser.model.ParseStatus;
+import com.example.priceparser.metrics.ParserMetrics;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import com.example.priceparser.parser.ExtractedProduct;
 import com.example.priceparser.parser.PageExtractor;
 import org.junit.jupiter.api.AfterEach;
@@ -45,7 +47,8 @@ class ParsingServiceTest {
     private ParsingService service(PageFetcher fetcher, int maxPerHost) {
         // Поток записи в файл здесь не запускается: записи остаются в очереди
         ResultFileLog fileLog = new ResultFileLog(properties(maxPerHost));
-        return new ParsingService(fetcher, new PageExtractor(), new NoOpWriter(), fileLog, executor, properties(maxPerHost));
+        return new ParsingService(fetcher, new PageExtractor(), new NoOpWriter(), fileLog, executor, properties(maxPerHost),
+                new ParserMetrics(new SimpleMeterRegistry(), executor));
     }
 
     @Test
@@ -87,6 +90,24 @@ class ParsingServiceTest {
         assertThat(second.get(0).status()).isEqualTo(ParseStatus.SKIPPED_IN_PROGRESS);
         assertThat(first.get(5, TimeUnit.SECONDS).get(0).status()).isEqualTo(ParseStatus.SUCCESS);
         assertThat(service.status().skippedInProgress()).isEqualTo(1);
+    }
+
+    @Test
+    void returnsFutureWithoutWaitingForDownload() throws Exception {
+        CountDownLatch started = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        ParsingService service = service(new StubFetcher(url -> {
+            started.countDown();
+            await(release);
+        }), 4);
+        CompletableFuture<List<ParseResult>> result = service.parseAllAsync(List.of("http://a.test/1"));
+        try {
+            assertThat(started.await(5, TimeUnit.SECONDS)).isTrue();
+            assertThat(result).isNotDone();
+        } finally {
+            release.countDown();
+        }
+        assertThat(result.get(5, TimeUnit.SECONDS)).extracting(ParseResult::status).containsExactly(ParseStatus.SUCCESS);
     }
 
     @Test

@@ -1,0 +1,72 @@
+Verification (separate Linux environment; not student performance measurements)
+Java 21.0.13.1; Spring Boot 4.1.2; OpenTelemetry Java Agent 2.34.0.
+Compiled source directly with javac --release 17 and ran JUnit Platform 6.0.3.
+OTLP/HTTP protobuf export validated using local test receiver (not Jaeger UI).
+Real exported spans: 481
+Successful and failed parse are present in the same trace; parent IDs verified.
+
+Test run finished after 49390 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        41 tests found           ]
+[         0 tests skipped         ]
+[        41 tests started         ]
+[         0 tests aborted         ]
+[        41 tests successful      ]
+[         0 tests failed          ]
+
+Trace ID: ca913cbdade6bd874d2d12c8f6b29f0a
+Actual trace tree:
+POST
+  POST /api/parse
+    TrackedUrlRepository.findRegisteredUrls
+      SELECT com.example.priceparser.model.TrackedUrl
+        SELECT pricedb.tracked_url
+    TrackedUrlRepository.save
+      Session.persist com.example.priceparser.model.TrackedUrl
+        INSERT pricedb.tracked_url
+      Transaction.commit
+    TrackedUrlRepository.save
+      Session.persist com.example.priceparser.model.TrackedUrl
+        INSERT pricedb.tracked_url
+      Transaction.commit
+    parser.batch [ERROR]
+      parser.page [ERROR]
+        parser.host_wait
+        parser.fetch
+          GET
+            GET /demo-shop/no-price
+        parser.extract [ERROR]
+        parser.persist
+          TrackedUrlRepository.updateLastCheck
+            UPDATE com.example.priceparser.model.TrackedUrl
+              UPDATE pricedb.tracked_url
+          Transaction.commit
+      parser.page
+        parser.host_wait
+        parser.fetch
+          GET
+            GET /demo-shop/products/{id}
+        parser.extract
+        parser.persist
+          PriceRecordRepository.save
+            Session.persist com.example.priceparser.model.PriceRecord
+              INSERT pricedb.price_record
+          TrackedUrlRepository.updateLastCheck
+            UPDATE com.example.priceparser.model.TrackedUrl
+              UPDATE pricedb.tracked_url
+          Transaction.commit
+
+Stage log examples:
+parse_stage=host_wait duration_ms=1.788 trace_id=ca913cbdade6bd874d2d12c8f6b29f0a span_id=037886facbb8e0f3 thread=parser-worker-1
+parse_stage=host_wait duration_ms=0.12 trace_id=ca913cbdade6bd874d2d12c8f6b29f0a span_id=17100431b7497344 thread=parser-worker-2
+parse_stage=fetch duration_ms=380.177 trace_id=ca913cbdade6bd874d2d12c8f6b29f0a span_id=7ba45252db0d6843 thread=parser-worker-2
+parse_stage=extract duration_ms=16.345 trace_id=ca913cbdade6bd874d2d12c8f6b29f0a span_id=6950a7f6e0d5bd8e thread=parser-worker-2
+parse_stage=persist duration_ms=77.372 trace_id=ca913cbdade6bd874d2d12c8f6b29f0a span_id=73d6bfc7f6dd592e thread=parser-worker-2
+parse_stage=fetch duration_ms=600.474 trace_id=ca913cbdade6bd874d2d12c8f6b29f0a span_id=89df4e3e1697674f thread=parser-worker-1
+parse_stage=extract duration_ms=18.311 trace_id=ca913cbdade6bd874d2d12c8f6b29f0a span_id=38c7f3a0bbc7b0ba thread=parser-worker-1
+parse_stage=persist duration_ms=44.225 trace_id=ca913cbdade6bd874d2d12c8f6b29f0a span_id=d9a4fe20bd3e42a0 thread=parser-worker-1

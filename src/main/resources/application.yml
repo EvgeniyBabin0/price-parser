@@ -6,6 +6,9 @@ server:
 spring:
   application:
     name: price-parser
+  mvc:
+    async:
+      request-timeout: 130s
   servlet:
     encoding:
       # Явный charset в ответах: без него Windows PowerShell искажает кириллицу в JSON
@@ -42,3 +45,19 @@ parser:
   user-agent: "price-parser-homework/1.0"
   # Добавлять при старте страницы встроенного демо-магазина
   seed-demo-urls: true
+
+
+# Мониторинг: только безопасные диагностические endpoints для локальной лаборатории.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        price.parser.duration: true
+        price.parser.stage: true
+        http.server.requests: true

@@ -31,7 +31,7 @@ class ParsingSchedulerTest {
                 return List.of(new TrackedUrl("http://a.test/1", Instant.now()));
             }
         };
-        ParsingService parsingService = new ParsingService(null, null, null, null, null, null) {
+        ParsingService parsingService = new ParsingService(null, null, null, null, null, null, null) {
             @Override
             public List<ParseResult> parseAll(Collection<String> urls) {
                 parsedTwice.countDown();

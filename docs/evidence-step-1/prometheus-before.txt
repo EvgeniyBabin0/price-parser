@@ -1,0 +1,795 @@
+# HELP application_ready_time_seconds Time taken for the application to be ready to service requests
+# TYPE application_ready_time_seconds gauge
+application_ready_time_seconds{application="price-parser",main_application_class="com.example.priceparser.PriceParserApplication"} 4.643
+# HELP application_started_time_seconds Time taken to start the application
+# TYPE application_started_time_seconds gauge
+application_started_time_seconds{application="price-parser",main_application_class="com.example.priceparser.PriceParserApplication"} 4.571
+# HELP disk_free_bytes Usable space for path
+# TYPE disk_free_bytes gauge
+disk_free_bytes{application="price-parser",path="/workspace/scratch/d07999e22bec/tooling/runtime/."} 1.9615219712E10
+# HELP disk_total_bytes Total space for path
+# TYPE disk_total_bytes gauge
+disk_total_bytes{application="price-parser",path="/workspace/scratch/d07999e22bec/tooling/runtime/."} 2.0957446144E10
+# HELP hikaricp_connections Total connections
+# TYPE hikaricp_connections gauge
+hikaricp_connections{application="price-parser",pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_acquire_seconds Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds summary
+hikaricp_connections_acquire_seconds_count{application="price-parser",pool="HikariPool-1"} 2
+hikaricp_connections_acquire_seconds_sum{application="price-parser",pool="HikariPool-1"} 3.1435E-5
+# HELP hikaricp_connections_acquire_seconds_max Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds_max gauge
+hikaricp_connections_acquire_seconds_max{application="price-parser",pool="HikariPool-1"} 2.6468E-5
+# HELP hikaricp_connections_active Active connections
+# TYPE hikaricp_connections_active gauge
+hikaricp_connections_active{application="price-parser",pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_creation_seconds Connection creation time
+# TYPE hikaricp_connections_creation_seconds summary
+hikaricp_connections_creation_seconds_count{application="price-parser",pool="HikariPool-1"} 0
+hikaricp_connections_creation_seconds_sum{application="price-parser",pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_creation_seconds_max Connection creation time
+# TYPE hikaricp_connections_creation_seconds_max gauge
+hikaricp_connections_creation_seconds_max{application="price-parser",pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_idle Idle connections
+# TYPE hikaricp_connections_idle gauge
+hikaricp_connections_idle{application="price-parser",pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_max Max connections
+# TYPE hikaricp_connections_max gauge
+hikaricp_connections_max{application="price-parser",pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_min Min connections
+# TYPE hikaricp_connections_min gauge
+hikaricp_connections_min{application="price-parser",pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_pending Pending threads
+# TYPE hikaricp_connections_pending gauge
+hikaricp_connections_pending{application="price-parser",pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_timeout_total Connection timeout total count
+# TYPE hikaricp_connections_timeout_total counter
+hikaricp_connections_timeout_total{application="price-parser",pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_usage_seconds Connection usage time
+# TYPE hikaricp_connections_usage_seconds summary
+hikaricp_connections_usage_seconds_count{application="price-parser",pool="HikariPool-1"} 2
+hikaricp_connections_usage_seconds_sum{application="price-parser",pool="HikariPool-1"} 0.003
+# HELP hikaricp_connections_usage_seconds_max Connection usage time
+# TYPE hikaricp_connections_usage_seconds_max gauge
+hikaricp_connections_usage_seconds_max{application="price-parser",pool="HikariPool-1"} 0.003
+# HELP http_server_requests_active_seconds  
+# TYPE http_server_requests_active_seconds histogram
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="120.0"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="137.438953471"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="160.345445716"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="183.251937961"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="206.158430206"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="229.064922451"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="251.971414696"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="274.877906944"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="366.503875925"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="458.129844906"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="549.755813887"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="641.381782868"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="733.007751849"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="824.63372083"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="916.259689811"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1007.885658792"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1099.511627776"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1466.015503701"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="1832.519379626"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2199.023255551"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2565.527131476"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="2932.031007401"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="3298.534883326"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="3665.038759251"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="4031.542635176"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="4398.046511104"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="5864.062014805"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="7200.0"} 1
+http_server_requests_active_seconds_bucket{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN",le="+Inf"} 1
+# HELP http_server_requests_active_seconds_gcount  
+# TYPE http_server_requests_active_seconds_gcount gauge
+http_server_requests_active_seconds_gcount{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 1
+# HELP http_server_requests_active_seconds_gsum  
+# TYPE http_server_requests_active_seconds_gsum gauge
+http_server_requests_active_seconds_gsum{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.009263609
+# HELP http_server_requests_active_seconds_max  
+# TYPE http_server_requests_active_seconds_max gauge
+http_server_requests_active_seconds_max{application="price-parser",exception="none",method="GET",outcome="SUCCESS",status="200",uri="UNKNOWN"} 0.009406729
+# HELP http_server_requests_seconds  
+# TYPE http_server_requests_seconds histogram
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001048576"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001398101"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001747626"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002097151"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002446676"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002796201"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003145726"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003495251"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003844776"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.004194304"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.005592405"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.006990506"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.008388607"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.009786708"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.011184809"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.01258291"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.013981011"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.015379112"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.016777216"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.022369621"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.027962026"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.033554431"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.039146836"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.044739241"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.050331646"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.055924051"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.061516456"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.067108864"} 0
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.089478485"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.111848106"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.134217727"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.156587348"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.178956969"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.20132659"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.223696211"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.246065832"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.268435456"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.357913941"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.447392426"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.536870911"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.626349396"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.715827881"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.805306366"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.894784851"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.984263336"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="1.073741824"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="1.431655765"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="1.789569706"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="2.147483647"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="2.505397588"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="2.863311529"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="3.22122547"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="3.579139411"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="3.937053352"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="4.294967296"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="5.726623061"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="7.158278826"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="8.589934591"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="10.021590356"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="11.453246121"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="12.884901886"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="14.316557651"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="15.748213416"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="17.179869184"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="22.906492245"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="28.633115306"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="30.0"} 1
+http_server_requests_seconds_bucket{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="+Inf"} 1
+http_server_requests_seconds_count{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 1
+http_server_requests_seconds_sum{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 0.085069903
+# HELP http_server_requests_seconds_max  
+# TYPE http_server_requests_seconds_max gauge
+http_server_requests_seconds_max{application="price-parser",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 0.085069903
+# HELP jdbc_connections_active Current number of active connections that have been allocated from the data source.
+# TYPE jdbc_connections_active gauge
+jdbc_connections_active{application="price-parser",name="dataSource"} 0.0
+# HELP jdbc_connections_idle Number of established but idle connections.
+# TYPE jdbc_connections_idle gauge
+jdbc_connections_idle{application="price-parser",name="dataSource"} 10.0
+# HELP jdbc_connections_max Maximum number of active connections that can be allocated at the same time.
+# TYPE jdbc_connections_max gauge
+jdbc_connections_max{application="price-parser",name="dataSource"} 10.0
+# HELP jdbc_connections_min Minimum number of idle connections in the pool.
+# TYPE jdbc_connections_min gauge
+jdbc_connections_min{application="price-parser",name="dataSource"} 10.0
+# HELP jvm_info JVM version info
+# TYPE jvm_info gauge
+jvm_info{application="price-parser",runtime="OpenJDK Runtime Environment",vendor="Debian",version="21.0.13.1+2-1-deb13u1-Debian"} 1
+# HELP jvm_buffer_count_buffers An estimate of the number of buffers in the pool
+# TYPE jvm_buffer_count_buffers gauge
+jvm_buffer_count_buffers{application="price-parser",id="direct"} 3.0
+jvm_buffer_count_buffers{application="price-parser",id="mapped"} 0.0
+jvm_buffer_count_buffers{application="price-parser",id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_buffer_memory_used_bytes An estimate of the memory that the Java virtual machine is using for this buffer pool
+# TYPE jvm_buffer_memory_used_bytes gauge
+jvm_buffer_memory_used_bytes{application="price-parser",id="direct"} 16385.0
+jvm_buffer_memory_used_bytes{application="price-parser",id="mapped"} 0.0
+jvm_buffer_memory_used_bytes{application="price-parser",id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_buffer_total_capacity_bytes An estimate of the total capacity of the buffers in this pool
+# TYPE jvm_buffer_total_capacity_bytes gauge
+jvm_buffer_total_capacity_bytes{application="price-parser",id="direct"} 16384.0
+jvm_buffer_total_capacity_bytes{application="price-parser",id="mapped"} 0.0
+jvm_buffer_total_capacity_bytes{application="price-parser",id="mapped - 'non-volatile memory'"} 0.0
+# HELP jvm_classes_loaded_classes The number of classes that are currently loaded in the Java virtual machine
+# TYPE jvm_classes_loaded_classes gauge
+jvm_classes_loaded_classes{application="price-parser"} 17941.0
+# HELP jvm_classes_loaded_count_classes_total The number of classes loaded in the Java virtual machine
+# TYPE jvm_classes_loaded_count_classes_total counter
+jvm_classes_loaded_count_classes_total{application="price-parser"} 17946.0
+# HELP jvm_classes_unloaded_classes_total The number of classes unloaded in the Java virtual machine
+# TYPE jvm_classes_unloaded_classes_total counter
+jvm_classes_unloaded_classes_total{application="price-parser"} 0.0
+# HELP jvm_compilation_time_ms_total The approximate accumulated elapsed time spent in compilation
+# TYPE jvm_compilation_time_ms_total counter
+jvm_compilation_time_ms_total{application="price-parser",compiler="HotSpot 64-Bit Tiered Compilers"} 11419.0
+# HELP jvm_gc_live_data_size_bytes Size of long-lived heap memory pool after reclamation
+# TYPE jvm_gc_live_data_size_bytes gauge
+jvm_gc_live_data_size_bytes{application="price-parser"} 0.0
+# HELP jvm_gc_max_data_size_bytes Max size of long-lived heap memory pool
+# TYPE jvm_gc_max_data_size_bytes gauge
+jvm_gc_max_data_size_bytes{application="price-parser"} 5.36870912E8
+# HELP jvm_gc_memory_allocated_bytes_total Incremented for an increase in the size of the (young) heap memory pool after one GC to before the next
+# TYPE jvm_gc_memory_allocated_bytes_total counter
+jvm_gc_memory_allocated_bytes_total{application="price-parser"} 0.0
+# HELP jvm_gc_memory_promoted_bytes_total Count of positive increases in the size of the old generation memory pool before GC to after GC
+# TYPE jvm_gc_memory_promoted_bytes_total counter
+jvm_gc_memory_promoted_bytes_total{application="price-parser"} 0.0
+# HELP jvm_gc_overhead An approximation of the percent of CPU time used by GC activities over the last lookback period or since monitoring began, whichever is shorter, in the range [0..1]
+# TYPE jvm_gc_overhead gauge
+jvm_gc_overhead{application="price-parser"} 0.0
+# HELP jvm_memory_committed_bytes The amount of memory in bytes that is committed for the Java virtual machine to use
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{application="price-parser",area="heap",id="G1 Eden Space"} 7.6546048E7
+jvm_memory_committed_bytes{application="price-parser",area="heap",id="G1 Old Gen"} 5.0331648E7
+jvm_memory_committed_bytes{application="price-parser",area="heap",id="G1 Survivor Space"} 7340032.0
+jvm_memory_committed_bytes{application="price-parser",area="nonheap",id="CodeHeap 'non-nmethods'"} 2555904.0
+jvm_memory_committed_bytes{application="price-parser",area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 4915200.0
+jvm_memory_committed_bytes{application="price-parser",area="nonheap",id="CodeHeap 'profiled nmethods'"} 1.1730944E7
+jvm_memory_committed_bytes{application="price-parser",area="nonheap",id="Compressed Class Space"} 1.2713984E7
+jvm_memory_committed_bytes{application="price-parser",area="nonheap",id="Metaspace"} 8.978432E7
+# HELP jvm_memory_max_bytes The maximum amount of memory in bytes that can be used for memory management
+# TYPE jvm_memory_max_bytes gauge
+jvm_memory_max_bytes{application="price-parser",area="heap",id="G1 Eden Space"} -1.0
+jvm_memory_max_bytes{application="price-parser",area="heap",id="G1 Old Gen"} 5.36870912E8
+jvm_memory_max_bytes{application="price-parser",area="heap",id="G1 Survivor Space"} -1.0
+jvm_memory_max_bytes{application="price-parser",area="nonheap",id="CodeHeap 'non-nmethods'"} 5840896.0
+jvm_memory_max_bytes{application="price-parser",area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 1.22908672E8
+jvm_memory_max_bytes{application="price-parser",area="nonheap",id="CodeHeap 'profiled nmethods'"} 1.22908672E8
+jvm_memory_max_bytes{application="price-parser",area="nonheap",id="Compressed Class Space"} 1.073741824E9
+jvm_memory_max_bytes{application="price-parser",area="nonheap",id="Metaspace"} -1.0
+# HELP jvm_memory_usage_after_gc The percentage of long-lived heap pool used after the last GC event, in the range [0..1]
+# TYPE jvm_memory_usage_after_gc gauge
+jvm_memory_usage_after_gc{application="price-parser",area="heap",pool="long-lived"} 0.0
+# HELP jvm_memory_used_bytes The amount of used memory
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{application="price-parser",area="heap",id="G1 Eden Space"} 4.5088768E7
+jvm_memory_used_bytes{application="price-parser",area="heap",id="G1 Old Gen"} 2.7937648E7
+jvm_memory_used_bytes{application="price-parser",area="heap",id="G1 Survivor Space"} 6788160.0
+jvm_memory_used_bytes{application="price-parser",area="nonheap",id="CodeHeap 'non-nmethods'"} 2030848.0
+jvm_memory_used_bytes{application="price-parser",area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 4855040.0
+jvm_memory_used_bytes{application="price-parser",area="nonheap",id="CodeHeap 'profiled nmethods'"} 1.1753344E7
+jvm_memory_used_bytes{application="price-parser",area="nonheap",id="Compressed Class Space"} 1.2271344E7
+jvm_memory_used_bytes{application="price-parser",area="nonheap",id="Metaspace"} 8.880784E7
+# HELP jvm_threads_daemon_threads The current number of live daemon threads
+# TYPE jvm_threads_daemon_threads gauge
+jvm_threads_daemon_threads{application="price-parser"} 21.0
+# HELP jvm_threads_live_threads The current number of live threads including both daemon and non-daemon threads
+# TYPE jvm_threads_live_threads gauge
+jvm_threads_live_threads{application="price-parser"} 25.0
+# HELP jvm_threads_peak_threads The peak live thread count since the Java virtual machine started or peak was reset
+# TYPE jvm_threads_peak_threads gauge
+jvm_threads_peak_threads{application="price-parser"} 25.0
+# HELP jvm_threads_started_threads_total The total number of application threads started in the JVM
+# TYPE jvm_threads_started_threads_total counter
+jvm_threads_started_threads_total{application="price-parser"} 29.0
+# HELP jvm_threads_states_threads The current number of threads
+# TYPE jvm_threads_states_threads gauge
+jvm_threads_states_threads{application="price-parser",state="blocked"} 0.0
+jvm_threads_states_threads{application="price-parser",state="new"} 0.0
+jvm_threads_states_threads{application="price-parser",state="runnable"} 7.0
+jvm_threads_states_threads{application="price-parser",state="terminated"} 0.0
+jvm_threads_states_threads{application="price-parser",state="timed-waiting"} 7.0
+jvm_threads_states_threads{application="price-parser",state="waiting"} 11.0
+# HELP logback_events_total Number of log events that were enabled by the effective log level
+# TYPE logback_events_total counter
+logback_events_total{application="price-parser",level="debug"} 0.0
+logback_events_total{application="price-parser",level="error"} 0.0
+logback_events_total{application="price-parser",level="info"} 5.0
+logback_events_total{application="price-parser",level="trace"} 0.0
+logback_events_total{application="price-parser",level="warn"} 0.0
+# HELP price_parser_db_records_total Committed price records since application startup
+# TYPE price_parser_db_records_total counter
+price_parser_db_records_total{application="price-parser"} 0.0
+# HELP price_parser_duration_seconds Running parse duration including per-host wait and persistence
+# TYPE price_parser_duration_seconds histogram
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.001"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.001048576"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.001398101"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.001747626"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.002097151"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.002446676"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.002796201"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.003145726"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.003495251"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.003844776"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.004194304"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.005592405"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.006990506"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.008388607"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.009786708"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.011184809"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.01258291"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.013981011"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.015379112"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.016777216"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.022369621"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.027962026"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.033554431"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.039146836"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.044739241"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.050331646"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.055924051"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.061516456"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.067108864"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.089478485"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.111848106"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.134217727"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.156587348"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.178956969"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.20132659"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.223696211"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.246065832"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.268435456"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.357913941"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.447392426"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.536870911"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.626349396"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.715827881"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.805306366"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.894784851"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="0.984263336"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="1.073741824"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="1.431655765"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="1.789569706"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="2.147483647"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="2.505397588"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="2.863311529"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="3.22122547"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="3.579139411"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="3.937053352"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="4.294967296"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="5.726623061"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="7.158278826"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="8.589934591"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="10.021590356"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="11.453246121"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="12.884901886"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="14.316557651"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="15.748213416"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="17.179869184"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="22.906492245"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="28.633115306"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="30.0"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="failed",le="+Inf"} 0
+price_parser_duration_seconds_count{application="price-parser",outcome="failed"} 0
+price_parser_duration_seconds_sum{application="price-parser",outcome="failed"} 0.0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.001"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.001048576"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.001398101"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.001747626"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.002097151"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.002446676"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.002796201"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.003145726"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.003495251"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.003844776"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.004194304"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.005592405"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.006990506"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.008388607"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.009786708"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.011184809"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.01258291"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.013981011"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.015379112"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.016777216"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.022369621"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.027962026"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.033554431"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.039146836"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.044739241"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.050331646"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.055924051"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.061516456"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.067108864"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.089478485"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.111848106"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.134217727"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.156587348"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.178956969"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.20132659"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.223696211"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.246065832"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.268435456"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.357913941"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.447392426"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.536870911"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.626349396"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.715827881"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.805306366"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.894784851"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="0.984263336"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="1.073741824"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="1.431655765"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="1.789569706"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="2.147483647"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="2.505397588"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="2.863311529"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="3.22122547"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="3.579139411"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="3.937053352"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="4.294967296"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="5.726623061"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="7.158278826"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="8.589934591"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="10.021590356"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="11.453246121"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="12.884901886"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="14.316557651"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="15.748213416"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="17.179869184"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="22.906492245"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="28.633115306"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="30.0"} 0
+price_parser_duration_seconds_bucket{application="price-parser",outcome="success",le="+Inf"} 0
+price_parser_duration_seconds_count{application="price-parser",outcome="success"} 0
+price_parser_duration_seconds_sum{application="price-parser",outcome="success"} 0.0
+# HELP price_parser_duration_seconds_max Running parse duration including per-host wait and persistence
+# TYPE price_parser_duration_seconds_max gauge
+price_parser_duration_seconds_max{application="price-parser",outcome="failed"} 0.0
+price_parser_duration_seconds_max{application="price-parser",outcome="success"} 0.0
+# HELP price_parser_executor_active Active parser workers
+# TYPE price_parser_executor_active gauge
+price_parser_executor_active{application="price-parser"} 0.0
+# HELP price_parser_executor_pool Current parser worker count
+# TYPE price_parser_executor_pool gauge
+price_parser_executor_pool{application="price-parser"} 0.0
+# HELP price_parser_executor_queue Queued parser tasks
+# TYPE price_parser_executor_queue gauge
+price_parser_executor_queue{application="price-parser"} 0.0
+# HELP price_parser_parses_total Completed parser executions and deduplication skips
+# TYPE price_parser_parses_total counter
+price_parser_parses_total{application="price-parser",outcome="failed"} 0.0
+price_parser_parses_total{application="price-parser",outcome="skipped"} 0.0
+price_parser_parses_total{application="price-parser",outcome="success"} 0.0
+# HELP price_parser_rejected_total Invalid URL inputs rejected before parsing
+# TYPE price_parser_rejected_total counter
+price_parser_rejected_total{application="price-parser"} 0.0
+# HELP price_parser_stage_seconds Duration of an individual parsing stage
+# TYPE price_parser_stage_seconds histogram
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.001"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.001048576"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.001398101"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.001747626"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.002097151"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.002446676"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.002796201"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.003145726"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.003495251"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.003844776"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.004194304"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.005592405"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.006990506"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.008388607"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.009786708"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.011184809"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.01258291"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.013981011"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.015379112"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.016777216"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.022369621"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.027962026"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.033554431"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.039146836"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.044739241"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.050331646"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.055924051"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.061516456"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.067108864"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.089478485"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.111848106"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.134217727"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.156587348"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.178956969"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.20132659"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.223696211"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.246065832"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.268435456"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.357913941"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.447392426"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.536870911"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.626349396"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.715827881"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.805306366"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.894784851"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="0.984263336"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="1.073741824"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="1.431655765"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="1.789569706"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="2.147483647"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="2.505397588"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="2.863311529"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="3.22122547"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="3.579139411"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="3.937053352"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="4.294967296"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="5.726623061"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="7.158278826"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="8.589934591"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="10.021590356"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="11.453246121"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="12.884901886"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="14.316557651"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="15.748213416"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="17.179869184"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="22.906492245"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="28.633115306"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="30.0"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="extract",le="+Inf"} 0
+price_parser_stage_seconds_count{application="price-parser",stage="extract"} 0
+price_parser_stage_seconds_sum{application="price-parser",stage="extract"} 0.0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.001"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.001048576"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.001398101"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.001747626"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.002097151"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.002446676"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.002796201"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.003145726"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.003495251"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.003844776"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.004194304"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.005592405"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.006990506"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.008388607"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.009786708"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.011184809"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.01258291"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.013981011"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.015379112"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.016777216"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.022369621"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.027962026"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.033554431"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.039146836"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.044739241"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.050331646"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.055924051"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.061516456"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.067108864"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.089478485"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.111848106"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.134217727"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.156587348"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.178956969"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.20132659"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.223696211"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.246065832"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.268435456"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.357913941"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.447392426"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.536870911"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.626349396"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.715827881"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.805306366"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.894784851"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="0.984263336"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="1.073741824"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="1.431655765"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="1.789569706"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="2.147483647"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="2.505397588"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="2.863311529"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="3.22122547"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="3.579139411"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="3.937053352"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="4.294967296"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="5.726623061"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="7.158278826"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="8.589934591"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="10.021590356"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="11.453246121"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="12.884901886"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="14.316557651"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="15.748213416"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="17.179869184"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="22.906492245"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="28.633115306"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="30.0"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="fetch",le="+Inf"} 0
+price_parser_stage_seconds_count{application="price-parser",stage="fetch"} 0
+price_parser_stage_seconds_sum{application="price-parser",stage="fetch"} 0.0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.001"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.001048576"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.001398101"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.001747626"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.002097151"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.002446676"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.002796201"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.003145726"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.003495251"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.003844776"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.004194304"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.005592405"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.006990506"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.008388607"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.009786708"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.011184809"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.01258291"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.013981011"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.015379112"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.016777216"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.022369621"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.027962026"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.033554431"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.039146836"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.044739241"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.050331646"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.055924051"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.061516456"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.067108864"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.089478485"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.111848106"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.134217727"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.156587348"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.178956969"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.20132659"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.223696211"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.246065832"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.268435456"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.357913941"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.447392426"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.536870911"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.626349396"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.715827881"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.805306366"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.894784851"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="0.984263336"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="1.073741824"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="1.431655765"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="1.789569706"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="2.147483647"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="2.505397588"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="2.863311529"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="3.22122547"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="3.579139411"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="3.937053352"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="4.294967296"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="5.726623061"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="7.158278826"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="8.589934591"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="10.021590356"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="11.453246121"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="12.884901886"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="14.316557651"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="15.748213416"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="17.179869184"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="22.906492245"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="28.633115306"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="30.0"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="host_wait",le="+Inf"} 0
+price_parser_stage_seconds_count{application="price-parser",stage="host_wait"} 0
+price_parser_stage_seconds_sum{application="price-parser",stage="host_wait"} 0.0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.001"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.001048576"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.001398101"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.001747626"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.002097151"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.002446676"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.002796201"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.003145726"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.003495251"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.003844776"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.004194304"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.005592405"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.006990506"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.008388607"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.009786708"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.011184809"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.01258291"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.013981011"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.015379112"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.016777216"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.022369621"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.027962026"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.033554431"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.039146836"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.044739241"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.050331646"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.055924051"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.061516456"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.067108864"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.089478485"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.111848106"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.134217727"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.156587348"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.178956969"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.20132659"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.223696211"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.246065832"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.268435456"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.357913941"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.447392426"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.536870911"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.626349396"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.715827881"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.805306366"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.894784851"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="0.984263336"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="1.073741824"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="1.431655765"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="1.789569706"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="2.147483647"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="2.505397588"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="2.863311529"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="3.22122547"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="3.579139411"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="3.937053352"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="4.294967296"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="5.726623061"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="7.158278826"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="8.589934591"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="10.021590356"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="11.453246121"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="12.884901886"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="14.316557651"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="15.748213416"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="17.179869184"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="22.906492245"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="28.633115306"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="30.0"} 0
+price_parser_stage_seconds_bucket{application="price-parser",stage="persist",le="+Inf"} 0
+price_parser_stage_seconds_count{application="price-parser",stage="persist"} 0
+price_parser_stage_seconds_sum{application="price-parser",stage="persist"} 0.0
+# HELP price_parser_stage_seconds_max Duration of an individual parsing stage
+# TYPE price_parser_stage_seconds_max gauge
+price_parser_stage_seconds_max{application="price-parser",stage="extract"} 0.0
+price_parser_stage_seconds_max{application="price-parser",stage="fetch"} 0.0
+price_parser_stage_seconds_max{application="price-parser",stage="host_wait"} 0.0
+price_parser_stage_seconds_max{application="price-parser",stage="persist"} 0.0
+# HELP price_parser_timeouts_total Caller-side parse timeouts; worker may finish later
+# TYPE price_parser_timeouts_total counter
+price_parser_timeouts_total{application="price-parser"} 0.0
+# HELP process_cpu_time_ns_total The "cpu time" used by the Java Virtual Machine process
+# TYPE process_cpu_time_ns_total counter
+process_cpu_time_ns_total{application="price-parser"} 1.712E10
+# HELP process_cpu_usage The "recent cpu usage" for the Java Virtual Machine process
+# TYPE process_cpu_usage gauge
+process_cpu_usage{application="price-parser"} 1.0
+# HELP process_files_max_files The maximum file descriptor count
+# TYPE process_files_max_files gauge
+process_files_max_files{application="price-parser"} 16384.0
+# HELP process_files_open_files The open file descriptor count
+# TYPE process_files_open_files gauge
+process_files_open_files{application="price-parser"} 134.0
+# HELP process_start_time_seconds Start time of the process since unix epoch.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds{application="price-parser"} 1.797927477408E9
+# HELP process_uptime_seconds The uptime of the Java virtual machine
+# TYPE process_uptime_seconds gauge
+process_uptime_seconds{application="price-parser"} 5.158
+# HELP system_cpu_count The number of processors available to the Java virtual machine
+# TYPE system_cpu_count gauge
+system_cpu_count{application="price-parser"} 9.0
+# HELP system_cpu_usage The "recent cpu usage" of the system the application is running in
+# TYPE system_cpu_usage gauge
+system_cpu_usage{application="price-parser"} 0.0
+# HELP system_load_average_1m The sum of the number of runnable entities queued to available processors and the number of runnable entities running on the available processors averaged over a period of time
+# TYPE system_load_average_1m gauge
+system_load_average_1m{application="price-parser"} 0.47509765625
+# HELP tomcat_sessions_active_current_sessions  
+# TYPE tomcat_sessions_active_current_sessions gauge
+tomcat_sessions_active_current_sessions{application="price-parser"} 0.0
+# HELP tomcat_sessions_active_max_sessions  
+# TYPE tomcat_sessions_active_max_sessions gauge
+tomcat_sessions_active_max_sessions{application="price-parser"} 0.0
+# HELP tomcat_sessions_alive_max_seconds  
+# TYPE tomcat_sessions_alive_max_seconds gauge
+tomcat_sessions_alive_max_seconds{application="price-parser"} 0.0
+# HELP tomcat_sessions_created_sessions_total  
+# TYPE tomcat_sessions_created_sessions_total counter
+tomcat_sessions_created_sessions_total{application="price-parser"} 0.0
+# HELP tomcat_sessions_expired_sessions_total  
+# TYPE tomcat_sessions_expired_sessions_total counter
+tomcat_sessions_expired_sessions_total{application="price-parser"} 0.0
+# HELP tomcat_sessions_rejected_sessions_total  
+# TYPE tomcat_sessions_rejected_sessions_total counter
+tomcat_sessions_rejected_sessions_total{application="price-parser"} 0.0

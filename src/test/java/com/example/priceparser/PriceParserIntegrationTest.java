@@ -1,6 +1,13 @@
 package com.example.priceparser;
 
 import com.example.priceparser.web.DemoShopController;
+import com.example.priceparser.repository.PriceRecordRepository;
+import com.example.priceparser.model.PriceRecord;
+import com.example.priceparser.dto.AnswerQuery;
+import com.example.priceparser.dto.AnswerItem;
+import com.example.priceparser.service.AnswerService;
+import io.micrometer.core.instrument.MeterRegistry;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,6 +20,7 @@ import tools.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -34,6 +42,15 @@ class PriceParserIntegrationTest {
 
     private RestClient client;
 
+    @Autowired
+    private MeterRegistry meters;
+
+    @Autowired
+    private PriceRecordRepository records;
+
+    @Autowired
+    private AnswerService answers;
+
     @BeforeEach
     void setUp() {
         client = RestClient.create("http://localhost:" + port);
@@ -53,6 +70,12 @@ class PriceParserIntegrationTest {
 
     private JsonNode answer(String query) {
         return client.get().uri("/answer" + query).retrieve().body(JsonNode.class);
+    }
+
+    @Test
+    void doesNotExposeThreadDumpInDefaultProfile() {
+        assertThatThrownBy(() -> client.get().uri("/actuator/threaddump").retrieve().toBodilessEntity())
+                .isInstanceOf(HttpClientErrorException.NotFound.class);
     }
 
     @Test
@@ -141,10 +164,58 @@ class PriceParserIntegrationTest {
     }
 
     @Test
+    void exposesMetricsForCompletedParsesAndCommittedRows() {
+        double success = meters.get("price.parser.parses").tag("outcome", "success").counter().count();
+        double failed = meters.get("price.parser.parses").tag("outcome", "failed").counter().count();
+        double inserted = meters.get("price.parser.db.records").counter().count();
+        double rejected = meters.get("price.parser.rejected").counter().count();
+        long durationCount = meters.get("price.parser.duration").tag("outcome", "success").timer().count();
+        long rows = records.count();
+
+        parse(List.of(productUrl(1), "http://localhost:" + port + "/demo-shop/no-price", "not a url"));
+
+        assertThat(meters.get("price.parser.parses").tag("outcome", "success").counter().count()).isEqualTo(success + 1);
+        assertThat(meters.get("price.parser.parses").tag("outcome", "failed").counter().count()).isEqualTo(failed + 1);
+        assertThat(meters.get("price.parser.db.records").counter().count()).isEqualTo(inserted + 1);
+        assertThat(meters.get("price.parser.rejected").counter().count()).isEqualTo(rejected + 1);
+        assertThat(meters.get("price.parser.duration").tag("outcome", "success").timer().count()).isEqualTo(durationCount + 1);
+        assertThat(records.count()).isEqualTo(rows + 1);
+
+        String scrape = client.get().uri("/actuator/prometheus").retrieve().body(String.class);
+        assertThat(scrape).contains("price_parser_parses_total", "price_parser_duration_seconds_count",
+                "price_parser_db_records_total", "price_parser_stage_seconds_count", "jvm_memory_used_bytes");
+    }
+
+    @Test
     void declaresUtf8InJsonResponses() {
         MediaType contentType = client.get().uri("/answer").retrieve().toBodilessEntity().getHeaders().getContentType();
 
         assertThat(contentType.getCharset()).isEqualTo(StandardCharsets.UTF_8);
+    }
+
+    @Test
+    void sqlPaginationKeepsLatestBeforeFiltersAndLiteralSearch() {
+        String url = "https://benchmark.test/filter";
+        Instant now = Instant.parse("2026-01-01T00:00:00Z");
+        PriceRecord old = records.save(new PriceRecord(url, "OLD 100%_A", null,
+                new BigDecimal("100"), "RUB", now, null, now, "test"));
+        PriceRecord current = records.save(new PriceRecord(url, "NEW", null,
+                new BigDecimal("200"), "RUB", null, null, now, "test"));
+        try {
+            var latest = answers.find(new AnswerQuery(0, 20, "price", "asc", "100%_a", url, "rub", null, null, true));
+            assertThat(latest.totalElements()).isZero();
+            var history = answers.find(new AnswerQuery(0, 20, "price", "asc", "100%_a", url, "rub", null, null, false));
+            assertThat(history.content()).extracting(AnswerItem::id).containsExactly(old.getId());
+            for (String direction : List.of("asc", "desc")) {
+                var page = answers.find(new AnswerQuery(0, 20, "publishedAt", direction, null, url, null, null, null, false));
+                assertThat(page.content()).extracting(AnswerItem::id).containsExactly(old.getId(), current.getId());
+            }
+            var far = answers.find(new AnswerQuery(Integer.MAX_VALUE, 100, "price", "asc", null, url, null, null, null, false));
+            assertThat(far.totalElements()).isEqualTo(2);
+            assertThat(far.content()).isEmpty();
+        } finally {
+            records.deleteAllById(List.of(old.getId(), current.getId()));
+        }
     }
 
     @Test

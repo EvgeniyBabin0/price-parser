@@ -1,0 +1,32 @@
+{
+  "content": [
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:18080/demo-shop/products/2",
+      "title": "Смартфон Nova X",
+      "description": "Смартфон с камерой 50 Мп и быстрой зарядкой.",
+      "price": 40884.53,
+      "currency": "RUB",
+      "publishedAt": "2026-05-20T00:00:00Z",
+      "publishedAtSource": "PAGE",
+      "parsedAt": "2026-12-22T08:18:03.673911Z",
+      "threadName": "parser-worker-2"
+    },
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:18080/demo-shop/products/1",
+      "title": "Ноутбук Aero 14",
+      "description": "Лёгкий ноутбук с экраном 14 дюймов и автономностью до 12 часов.",
+      "price": 85510.36,
+      "currency": "RUB",
+      "publishedAt": "2026-03-12T06:00:00Z",
+      "publishedAtSource": "PAGE",
+      "parsedAt": "2026-12-22T08:18:03.532327Z",
+      "threadName": "parser-worker-1"
+    }
+  ],
+  "page": 0,
+  "size": 20,
+  "totalElements": 2,
+  "totalPages": 1
+}

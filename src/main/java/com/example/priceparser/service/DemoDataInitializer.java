@@ -1,6 +1,7 @@
 package com.example.priceparser.service;
 
 import com.example.priceparser.config.ParserProperties;
+import com.example.priceparser.context.tracking.UrlCatalog;
 import com.example.priceparser.web.DemoShopController;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -11,11 +12,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class DemoDataInitializer implements ApplicationRunner {
 
-    private final TrackedUrlService trackedUrls;
+    private final UrlCatalog trackedUrls;
     private final ParserProperties properties;
     private final Environment environment;
 
-    public DemoDataInitializer(TrackedUrlService trackedUrls, ParserProperties properties, Environment environment) {
+    public DemoDataInitializer(UrlCatalog trackedUrls, ParserProperties properties, Environment environment) {
         this.trackedUrls = trackedUrls;
         this.properties = properties;
         this.environment = environment;

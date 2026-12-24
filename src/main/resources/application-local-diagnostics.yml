@@ -1,0 +1,9 @@
+# Локальная диагностика для учебной защиты. Не использовать на внешнем сервере.
+# Spring MVC привязан к loopback, поэтому /actuator/threaddump не доступен из локальной сети.
+server:
+  address: 127.0.0.1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,threaddump

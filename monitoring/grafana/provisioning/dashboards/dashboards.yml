@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: price-parser
+    folder: Price Parser
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

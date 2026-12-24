@@ -1,0 +1,160 @@
+{
+  "targets": {
+    "status": "success",
+    "data": {
+      "activeTargets": [
+        {
+          "discoveredLabels": {
+            "__address__": "127.0.0.1:18080",
+            "__metrics_path__": "/actuator/prometheus",
+            "__scheme__": "http",
+            "__scrape_interval__": "5s",
+            "__scrape_timeout__": "5s",
+            "job": "price-parser"
+          },
+          "labels": {
+            "instance": "127.0.0.1:18080",
+            "job": "price-parser"
+          },
+          "scrapePool": "price-parser",
+          "scrapeUrl": "http://127.0.0.1:18080/actuator/prometheus",
+          "globalUrl": "http://fea7a0398d89:18080/actuator/prometheus",
+          "lastError": "",
+          "lastScrape": "2026-12-22T13:21:20.486142105+05:00",
+          "lastScrapeDuration": 0.019545342,
+          "health": "up",
+          "scrapeInterval": "5s",
+          "scrapeTimeout": "5s"
+        }
+      ],
+      "droppedTargets": [],
+      "droppedTargetCounts": {
+        "price-parser": 0
+      }
+    }
+  },
+  "queries": {
+    "price_parser_parses_total{outcome=\"success\"}": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "price_parser_parses_total",
+              "application": "price-parser",
+              "instance": "127.0.0.1:18080",
+              "job": "price-parser",
+              "outcome": "success"
+            },
+            "value": [
+              1797927683.584,
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    "price_parser_parses_total{outcome=\"failed\"}": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "price_parser_parses_total",
+              "application": "price-parser",
+              "instance": "127.0.0.1:18080",
+              "job": "price-parser",
+              "outcome": "failed"
+            },
+            "value": [
+              1797927683.585,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    "price_parser_db_records_total": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "price_parser_db_records_total",
+              "application": "price-parser",
+              "instance": "127.0.0.1:18080",
+              "job": "price-parser"
+            },
+            "value": [
+              1797927683.586,
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    "price_parser_rejected_total": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "price_parser_rejected_total",
+              "application": "price-parser",
+              "instance": "127.0.0.1:18080",
+              "job": "price-parser"
+            },
+            "value": [
+              1797927683.586,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    "price_parser_duration_seconds_count{outcome=\"success\"}": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "price_parser_duration_seconds_count",
+              "application": "price-parser",
+              "instance": "127.0.0.1:18080",
+              "job": "price-parser",
+              "outcome": "success"
+            },
+            "value": [
+              1797927683.587,
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    "up{job=\"price-parser\"}": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "127.0.0.1:18080",
+              "job": "price-parser"
+            },
+            "value": [
+              1797927683.587,
+              "1"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

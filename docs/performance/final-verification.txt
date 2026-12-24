@@ -1,0 +1,27 @@
+Final source verification (local Linux test environment, Java 21.0.13.1, javac --release 17, JUnit Platform 6.0.3).
+Compiled original main and test sources from final tree and ran all tests directly with project dependencies (not Maven Wrapper).
+Default profile: integration test asserts /actuator/threaddump returns 404.
+Local-diagnostics profile: health, Thread Dump, http.server.requests, successful parse, H2 indexes and EXPLAIN tested.
+Multiple Spring application contexts existed in the JUnit process; thread count includes both contexts and is not a standalone application benchmark.
+
+CHECK THREAD parser-worker-1 WAITING
+CHECK THREAD parser-worker-2 WAITING
+CHECK THREAD parser-worker-3 WAITING
+CHECK THREAD parser-worker-4 WAITING
+CHECK THREAD parser-worker-5 WAITING
+CHECK THREAD parser-worker-6 WAITING
+CHECK THREAD parser-worker-7 WAITING
+CHECK THREAD parser-worker-8 WAITING
+CHECK THREAD parser-worker-1 WAITING
+CHECK /actuator/health 200 UP; /actuator/threaddump 200, threads=65
+CHECK /actuator/metrics/http.server.requests=[{"statistic":"COUNT","value":5.0},{"statistic":"TOTAL_TIME","value":1.0344564370000002},{"statistic":"MAX","value":0.329920646}]
+CHECK H2 INDEXES [IDX_PRICE_RECORD_PARSED_ID, IDX_PRICE_RECORD_PRICE_ID, IDX_PRICE_RECORD_URL, IDX_PRICE_RECORD_URL_ID, PRIMARY_KEY_C]
+CHECK H2 EXPLAIN SELECT     "PUBLIC"."PRICE_RECORD"."ID",     "PUBLIC"."PRICE_RECORD"."CURRENCY",     "PUBLIC"."PRICE_RECORD"."DESCRIPTION",     "PUBLIC"."PRICE_RECORD"."PARSED_AT",     "PUBLIC"."PRICE_RECORD"."PRICE",     "PUBLIC"."PRICE_RECORD"."PUBLISHED_AT",     "PUBLIC"."PRICE_RECORD"."PUBLISHED_AT_SOURCE",     "PUBLIC"."PRICE_RECORD"."THREAD_NAME",     "PUBLIC"."PRICE_RECORD"."TITLE",     "PUBLIC"."PRICE_RECORD"."URL" FROM "PUBLIC"."PRICE_RECORD"     /* PUBLIC.IDX_PRICE_RECORD_PRICE_ID */ ORDER BY 5, 1 FETCH FIRST 20 ROWS ONLY /* index sorted */
+
+Test run finished after 85201 ms
+[        44 tests found           ]
+[         0 tests skipped         ]
+[        44 tests started         ]
+[         0 tests aborted         ]
+[        44 tests successful      ]
+[         0 tests failed          ]
